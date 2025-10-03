@@ -1,0 +1,39 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-a9c8036e06f04ca7ad19269e743a102c0c6db22d",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "userSourceNameMap": {
+    "contracts/HelloWorld.sol": "project/contracts/HelloWorld.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode",
+            "evm.deployedBytecode",
+            "evm.methodIdentifiers",
+            "metadata"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/HelloWorld.sol": {
+        "content": "// SPDX-License-Identifier: UNLICENSED\npragma solidity ^0.8.28;\n\ncontract HelloWorld {\n    address public owner;\n\n    struct MessageData {\n        string name;\n        string message;\n        uint256 timestamp;\n    }\n\n    //   eko<... name ...> => `hello`\n    mapping(string => string) public messageByName;\n\n    //   eko<... name ...> => true\n    mapping(string => bool) public hasCreated;\n    MessageData[] public messages;\n\n    event CreatedMessageBy(\n        string name,\n        string messageLatest,\n        uint256 timestamp\n    );\n\n    function createMessage(string memory _name, string memory _msg) external {\n        require(!hasCreated[_name], \"you have created a message!\");\n        messageByName[_name] = _msg;\n\n        messages.push(\n            MessageData({\n                name: _name,\n                message: _msg,\n                timestamp: block.timestamp\n            })\n        );\n\n        hasCreated[_name] = true;\n\n        emit CreatedMessageBy(_name, _msg, block.timestamp);\n    }\n\n    function getMessages() external view returns (MessageData[] memory) {\n        return messages;\n    }\n}\n"
+      }
+    }
+  }
+}
